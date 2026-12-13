@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.20](https://github.com/OxideAV/oxideav-avif/compare/v0.0.19...v0.0.20) - 2026-12-13
+
+### Other
+
+- Verify chroma-preserving mirrors of odd AVIF crops
+
 ## [0.0.19](https://github.com/OxideAV/oxideav-avif/compare/v0.0.18...v0.0.19) - 2026-12-13
 
 ### Other
