@@ -9,7 +9,7 @@
 //!
 //! * **standalone** (no `registry` feature, no `oxideav-core`):
 //!   [`probe`], [`info`], the container model ([`crate::parse`] /
-//!   [`crate::parse_header`] / [`crate::inspect`]), composition over
+//!   [`crate::parse_header`] / [`fn@crate::inspect`]), composition over
 //!   caller-supplied planes ([`crate::grid`], [`crate::alpha`],
 //!   [`crate::transform`]), and every type on this page — including
 //!   [`AvifImage::to_rgb8`] / [`AvifImage::to_rgba8`], which convert

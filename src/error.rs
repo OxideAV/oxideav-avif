@@ -4,7 +4,7 @@
 //! default `registry` feature off — i.e. without depending on
 //! `oxideav-core` at all. When the `registry` feature is on (the default)
 //! a `From<AvifError> for oxideav_core::Error` impl is enabled in
-//! [`crate::registry`] so the `Decoder` trait surface still interoperates
+//! `crate::registry` so the `Decoder` trait surface still interoperates
 //! cleanly.
 //!
 //! The variants mirror the subset of `oxideav_core::Error` that the

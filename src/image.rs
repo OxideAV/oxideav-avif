@@ -4,7 +4,7 @@
 //! `oxideav_core::PixelFormat` surface the avif crate touches, with no
 //! framework dependency. With the default-on `registry` feature these
 //! types convert to / from the framework counterparts via
-//! [`crate::registry`]; with the feature off they are the only image
+//! `crate::registry`; with the feature off they are the only image
 //! representation the public API exposes.
 //!
 //! Only the variants the AV1 bitstream + AVIF post-processing pipeline
@@ -408,7 +408,7 @@ impl From<AvifPixelFormat> for oxideav_core::PixelFormat {
 /// Bridge a framework [`oxideav_core::PixelFormat`] back into the
 /// crate-local [`AvifPixelFormat`]. Only the variants the AVIF
 /// pipeline emits are handled; anything else (packed RGB, audio
-/// formats wedged into the enum) returns an [`AvifError`].
+/// formats wedged into the enum) returns an [`AvifError`](crate::error::AvifError).
 #[cfg(feature = "registry")]
 impl TryFrom<oxideav_core::PixelFormat> for AvifPixelFormat {
     type Error = crate::error::AvifError;

@@ -2,10 +2,10 @@
 //!
 //! The ISO/IEC 14496-12 sample-grouping family maps each sample in a
 //! track to a *group description index* so that a sibling
-//! [`SampleGroupDescriptionBox`] (`sgpd`) can attach per-group
+//! `SampleGroupDescriptionBox` (`sgpd`) can attach per-group
 //! characteristics. Two on-wire shapes carry the mapping:
 //!
-//! * **`sbgp`** — [`SampleToGroupBox`], ISO/IEC 14496-12:2015 §8.9.2.
+//! * **`sbgp`** — `SampleToGroupBox`, ISO/IEC 14496-12:2015 §8.9.2.
 //!   A run-length table: each entry is a `(sample_count,
 //!   group_description_index)` pair covering a run of consecutive
 //!   samples. v0 carries only `grouping_type`; v1 adds

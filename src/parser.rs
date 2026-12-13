@@ -774,7 +774,7 @@ const MAX_ILOC_DEPTH: usize = 16;
 /// The referenced item is itself resolved through this same function, so
 /// a cm=2 item may point at a cm=0 / cm=1 item (the common case) or, in
 /// principle, another cm=2 item; recursion is bounded by
-/// [`MAX_ILOC_DEPTH`] to reject cycles and pathological chains.
+/// `MAX_ILOC_DEPTH` to reject cycles and pathological chains.
 pub fn item_bytes_owned_full(file: &[u8], meta: &Meta, item_id: u32) -> Result<Vec<u8>> {
     resolve_full(file, meta, item_id, 0)
 }

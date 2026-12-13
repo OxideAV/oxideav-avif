@@ -134,7 +134,7 @@ impl CicpTriple {
         full_range: true,
     };
 
-    /// CICP for an AVIF Alpha Image Item — equivalent to [`ALPHA`].
+    /// CICP for an AVIF Alpha Image Item — equivalent to [`Self::ALPHA`].
     /// Spelled out as a constructor for callers that prefer the verbose
     /// form.
     pub const fn for_alpha() -> Self {

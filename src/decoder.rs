@@ -13,7 +13,7 @@
 //! because it pulls in `oxideav_av1` (which transitively pulls in
 //! `oxideav_core`) and exposes the `oxideav_core::Decoder` trait surface.
 //! With the feature off the standalone container parser
-//! ([`crate::inspect`], [`crate::parse`], [`crate::parse_header`],
+//! ([`fn@crate::inspect`], [`crate::parse`], [`crate::parse_header`],
 //! [`crate::parse_avis`], plus the composition layer in
 //! [`crate::grid`] / [`crate::alpha`] / [`crate::transform`] working on
 //! [`crate::image::AvifFrame`]) is still the public surface.
@@ -385,7 +385,7 @@ impl AvifDecoder {
 
     /// The framework pixel-format label of the frame most recently
     /// returned (before the first one: of the next frame): planar RGB
-    /// (`Gbrp*` / `Gbrap*`, planes G B R [A]) for an identity-matrix
+    /// (`Gbrp*` / `Gbrap*`, planes G B R \[A\]) for an identity-matrix
     /// 4:4:4 picture, `YuvJ*` for a full-range 8-bit Y′CbCr picture,
     /// the storage layout otherwise (see
     /// [`crate::signal::labelled_pixel_format`]). `None` before
@@ -451,8 +451,8 @@ impl AvifDecoder {
     ///
     /// AVIS files that lack a `moov` (and thus look like still images
     /// with no sequence track) bubble up `Error::InvalidData` from
-    /// [`parse_avis`]; callers detecting this should fall back to the
-    /// still-image [`decode_file`] path.
+    /// [`parse_avis`](crate::avis::parse_avis); callers detecting this should fall back to the
+    /// still-image [`Self::decode_file`] path.
     pub fn decode_avis_file(&mut self, file: &[u8]) -> Result<usize> {
         let mut frames_queued = 0usize;
         let opts = self.effective_options();

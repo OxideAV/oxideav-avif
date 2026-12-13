@@ -363,7 +363,7 @@ impl EntityGroup {
 /// per-item item property that carries the item-specific parameter, and
 /// — for image sequences — as a sample-group `grouping_type` whose
 /// `VisualSampleGroupEntry` subclass carries the per-sample parameter
-/// (see [`BracketingEntry`]).
+/// (see `BracketingEntry`).
 #[non_exhaustive]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum BracketingKind {
@@ -1878,7 +1878,7 @@ fn rationals_differ(a: &GainMapRational, b: &GainMapRational) -> bool {
 /// transformative-property constraint:
 ///
 /// > Transformative properties shall not be associated with items in a
-/// > derivation chain (as defined in [MIAF]) that serves as an input to
+/// > derivation chain (as defined in \[MIAF\]) that serves as an input to
 /// > a grid derived image item. For example, if a file contains a grid
 /// > item and its referenced coded image items, cropping, mirroring or
 /// > rotation transformations are only permitted on the grid item itself.
