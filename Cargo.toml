@@ -34,8 +34,9 @@ oxideav-av1 = { version = "0.1.24", optional = true }
 # avif on the latest heif 0.0 line (0.0.13 made the `ipco` a pool — one
 # `av1C` shared by a grid's tiles — which the automatic grid relies on;
 # 0.0.15 exports `SequenceSample` and reads the alpha information
-# property).
-oxideav-heif = { version = ">=0.0.15, <0.1", default-features = false }
+# property. 0.0.16 keeps each pixel's chroma when mirroring an odd
+# subsampled extent).
+oxideav-heif = { version = ">=0.0.16, <0.1", default-features = false }
 
 [features]
 default = ["registry"]

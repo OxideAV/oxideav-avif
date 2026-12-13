@@ -620,8 +620,8 @@ mod tests {
 
     /// Fuzz regression (derived_graph_decode crash): cropping an odd
     /// luma extent out of a 4:2:0 frame must keep the ceiling chroma
-    /// extent (3 luma columns → 2 chroma columns), so the following
-    /// mirror reads inside the plane instead of panicking.
+    /// extent (3 luma columns → 2 chroma columns). A horizontal mirror
+    /// then needs 4:4:4 to preserve the odd column's chroma.
     #[test]
     fn odd_crop_keeps_ceiling_chroma_then_mirrors() {
         let frame = VideoFrame {
@@ -633,11 +633,11 @@ mod tests {
                 },
                 VideoPlane {
                     stride: 4,
-                    data: vec![1; 16],
+                    data: (10..26).collect(),
                 },
                 VideoPlane {
                     stride: 4,
-                    data: vec![2; 16],
+                    data: (30..46).collect(),
                 },
             ],
         };
@@ -649,10 +649,22 @@ mod tests {
             "ceil(3 / 2) chroma columns"
         );
         assert_eq!(cropped.planes[1].stride, 2);
-        let (mirrored, w, h) =
-            apply_imir(&cropped, PixelFormat::Yuv420P, 3, 1, &Imir { axis: 1 }).expect("imir");
-        assert_eq!((w, h), (3, 1));
+        assert_eq!(cropped.planes[1].data, [10, 11]);
+        assert_eq!(cropped.planes[2].data, [30, 31]);
+        // The fixed-layout helper cannot report a new pixel format.
+        assert!(matches!(
+            apply_imir(&cropped, PixelFormat::Yuv420P, 3, 1, &Imir { axis: 1 }),
+            Err(Error::Unsupported(_))
+        ));
+
+        // The decoder carries the promoted layout through the HEIF bridge.
+        let input = to_heif(&cropped, PixelFormat::Yuv420P, 8, 3, 1).unwrap();
+        let output = compose::apply_imir(&input, &hprops::Imir::new(1)).unwrap();
+        assert_eq!((output.width, output.height), (3, 1));
+        let (mirrored, format) = from_heif(&output).unwrap();
+        assert_eq!(format, PixelFormat::Yuv444P);
         assert_eq!(mirrored.planes[0].data, vec![2, 1, 0]);
-        assert_eq!(mirrored.planes[1].data.len(), 2);
+        assert_eq!(mirrored.planes[1].data, [11, 10, 10]);
+        assert_eq!(mirrored.planes[2].data, [31, 30, 30]);
     }
 }
