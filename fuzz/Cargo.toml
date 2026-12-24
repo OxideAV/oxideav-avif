@@ -14,7 +14,7 @@ oxideav-core = "0.1"
 # `dlopen`s the system-installed libavif at startup. No `*-sys` crate,
 # no libavif source pulled into the dep tree. Harnesses skip silently
 # when libavif isn't installed (see fuzz/src/lib.rs).
-dlsym = "0.0.2"
+dlsym = "0.2.1"
 
 [dependencies.oxideav-avif]
 path = ".."

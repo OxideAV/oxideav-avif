@@ -238,8 +238,10 @@ fuzz_target!(|data: &[u8]| {
                     source.clone()
                 } else {
                     source
-                        .chunks_exact(3)
-                        .flat_map(|p| [p[2], p[1], p[0]])
+                        .as_chunks::<3>()
+                        .0
+                        .iter()
+                        .flat_map(|&[b, g, r]| [r, g, b])
                         .collect()
                 };
                 assert!(
@@ -253,8 +255,10 @@ fuzz_target!(|data: &[u8]| {
                     source.clone()
                 } else {
                     source
-                        .chunks_exact(4)
-                        .flat_map(|p| [p[2], p[1], p[0], p[3]])
+                        .as_chunks::<4>()
+                        .0
+                        .iter()
+                        .flat_map(|&[b, g, r, a]| [r, g, b, a])
                         .collect()
                 };
                 assert!(
