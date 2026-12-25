@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `tests/small_stack.rs`: a burst and a timed sequence through
+  `encode_all`, a lossy KEY + P sequence off the 8-sample grid, and
+  lossless / lossy stills holding whole superblocks, each encoded and
+  decoded on a 512 KiB thread. The stack these paths need is the AV1
+  coder's: with `oxideav-av1` up to 0.1.25 an unoptimised build needs
+  about 2 MiB for any image sequence (the default test-thread stack —
+  `api_codec::tests::encode_all_mirrors_decode_all` and
+  `off_grid_lossy_sequence_is_smaller_with_inter_prediction` overflow
+  it on some hosts and toolchains) and over half a MiB for a still;
+  with the release after 0.1.25 the same paths peak near 250 KiB.
+  These tests need that release to pass.
+
 ## [0.0.20](https://github.com/OxideAV/oxideav-avif/compare/v0.0.19...v0.0.20) - 2026-12-13
 
 ### Other
