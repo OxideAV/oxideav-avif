@@ -26,7 +26,7 @@ oxideav-core = { version = "0.1", optional = true }
 # 0.1.24: the KEY + P group and spatial-layer encoders code any
 # picture extent (image sequences and layered items off the 8-sample
 # grid).
-oxideav-av1 = { version = "0.1.24", optional = true }
+oxideav-av1 = { version = "0.1.26", optional = true }
 # The ISOBMFF / HEIF container layer (box reader, `meta` item model,
 # item payload resolution, derived-image graph, composition, sequence
 # tables, writer). Always on: the standalone build talks to it too.
