@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.21](https://github.com/OxideAV/oxideav-avif/compare/v0.0.20...v0.0.21) - 2026-12-26
+
+### Other
+
+- require oxideav-av1 0.1.26
+- encode and decode on 512 KiB threads
+
 ### Added
 
 - `tests/small_stack.rs`: a burst and a timed sequence through
