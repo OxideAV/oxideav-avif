@@ -8,6 +8,8 @@
 //! so the decoded planes equal the source; the black-box legs hand
 //! the same files to the readers installed on the host.
 
+mod common;
+
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Duration;
@@ -444,6 +446,9 @@ fn s(p: &Path) -> String {
 
 /// `None` when `program` is not installed, else its output.
 fn run(program: &str, args: &[String]) -> Option<std::process::Output> {
+    if program == "magick" && !common::magick_reads_avif() {
+        return None;
+    }
     match Command::new(program).args(args).output() {
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
         Err(e) => panic!("{program}: spawn failed: {e}"),

@@ -8,6 +8,8 @@
 //! must accept every file and, where it prints them, report the
 //! picture's extents. The table of results is printed per file.
 
+mod common;
+
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -229,6 +231,9 @@ const READER_GAPS: &[(&str, &str)] = &[("sips", "bgra_premultiplied")];
 /// with the diagnostic when it did not, `None` when it is not
 /// installed.
 fn run(reader: &Reader, path: &Path) -> Option<Result<String, String>> {
+    if reader.program == "magick" && !common::magick_reads_avif() {
+        return None;
+    }
     match Command::new(reader.program)
         .args((reader.args)(path))
         .output()
@@ -523,4 +528,14 @@ fn every_written_shape_is_accepted_by_the_installed_readers() {
         println!("files kept under {}", dir.display());
     }
     assert!(failures.is_empty(), "{}", failures.join("\n\n"));
+}
+
+#[test]
+fn magick_reader_probe_requires_read_access_to_avif() {
+    assert!(common::lists_avif_reader(" AVIF* HEIC rw+ AV1 image"));
+    assert!(common::lists_avif_reader(" AVIF HEIC r-- AV1 image"));
+    assert!(!common::lists_avif_reader(" AVIF HEIC -w+ raster"));
+    assert!(!common::lists_avif_reader(
+        " HEIC* HEIC rw+ image\n PNG* PNG rw- raster"
+    ));
 }

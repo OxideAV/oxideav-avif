@@ -6,6 +6,8 @@
 //! monochrome. A reader that is not installed is skipped (and said
 //! so); an installed one must reproduce every sample it outputs.
 
+mod common;
+
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -144,6 +146,7 @@ fn read_with(reader: &str, file: &Path, dir: &Path, layout: Layout) -> Seen {
     let png = dir.join(format!("{stem}.{reader}.png"));
     let deep = matches!(layout, Layout::RgbDeep(_));
     let out: Option<Option<Vec<u8>>> = match reader {
+        "magick" if !common::magick_reads_avif() => return Seen::Skipped,
         "magick" => {
             let mut args = vec![s(file)];
             match layout {
